@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -8,10 +6,10 @@
     <meta name="description" content="Roughly 155 characters">
     <link rel="stylesheet" type="text/css" href="gang.css">
 
-    
+    <!-- D3 required for the pie chart -->
+    <script src="https://d3js.org/d3.v4.js"></script>
     <script src="gang.js"></script>
   </head>
-    
 
   <body>
     <div class="htmlmenu-wrapper">
@@ -127,21 +125,89 @@
 </div>
 
        <div class="Hometextbox" style="border: solid; width: 1500px; height: 1550px; margin-top: 50px; font-size: 50px; font-family: Arial, Helvetica, sans-serif;"    >
-       
+       hello world
+        
+            MITRE ATT&CK is a knowledge base of common tactics, techniques,
+            and procedures (TTPs) that documents the ways in which threat
+            actors operate
+                
+                
+                
+            The MITRE ATT&CK framework can also help:
+            • Inform the security operations center (SOC) on how to prioritize
+            alerts and detections.
+            • Identify and assess risks, control gaps, and risk appetite.
+            • Provide a framework for security governance and maturity.
+            • Recommend new data sources based on quantifiable
+            risk reduction.
+            • Sharpen a view of attack paths, improving a security team’s
+            knowledge and skills
+                
+                
+                
+                
+            Since our last major update in October 2022, the MITRE ATT&CK
+            framework has undergone several significant expansions:
+            • ATT&CK v14 (October 2023): Added Financial Theft (T1657) and
+            Voice Phishing techniques (T1566/004, T1598/004)
+            • ATT&CK v15 (April 2024): Added Artificial Intelligence capabilities
+            (T1588/007) and improvements to cloud techniques
+            • ATT&CK v16 (October 2024): Refactored cloud platforms and added
+            Resource Hijacking subtechniques
+            • ATT&CK v17 (April 2025): Added ESXi platform, Virtual Machine
+            Discovery (T1673), and SVG Smuggling (T1027/017)
+                
        </div>   
 
+    
     <div style="position: absolute; top: 50px; right: 0; width: 50%; height: 1550px; margin-top: 50px;">
-        
-        <script>
-            (function(){
-                var s = document.createElement('script');
-                s.src = 'gang.js';
-                s.defer = true;
-                document.currentScript.parentNode.appendChild(s);
-            })();
-        </script>
-        
+        <div id="my_dataviz" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>
     </div>
 
-        </body>
+    
+    <script>
+    (function(){
+      var width = 450;
+      var height = 450;
+      var margin = 40;
+      var radius = Math.min(width, height) / 2 - margin;
+
+      var container = d3.select("#my_dataviz");
+      container.selectAll("*").remove();
+
+      var svg = container
+        .append("svg")
+          .attr("width", width)
+          .attr("height", height)
+        .append("g")
+          .attr("transform", "translate(" + width / 2 + "," + height / 2 + ")");
+
+      var data = {a: 9, b: 20, c:30, d:8, e:12};
+
+      var color = d3.scaleOrdinal()
+        .domain(Object.keys(data))
+        .range(["#98abc5", "#8a89a6", "#7b6888", "#6b486b", "#a05d56"]);
+
+      var pie = d3.pie()
+        .value(function(d) { return d.value; });
+
+      var data_ready = pie(d3.entries(data));
+
+      var arc = d3.arc()
+        .innerRadius(0)
+        .outerRadius(radius);
+
+      svg.selectAll('path')
+        .data(data_ready)
+        .enter()
+        .append('path')
+        .attr('d', arc)
+        .attr('fill', function(d){ return color(d.data.key); })
+        .attr("stroke", "black")
+        .style("stroke-width", "2px")
+        .style("opacity", 0.9);
+    })();
+    </script>
+
+  </body>
 </html>
